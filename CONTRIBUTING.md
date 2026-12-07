@@ -110,9 +110,10 @@ The api_remote suite (`zk-coins/node/node/tests/api_remote.rs::TestWallet`) thre
 Release path: **feature branch → `develop` → `staging` → `main`**.
 
 - **Open every PR against `develop`** — features, fixes and hotfixes alike. Each merge into `develop` deploys to DEV.
-- **AI agents may merge their own PRs into `develop`** without a human review, once the PR has passed its required reviews and CI is fully green.
-- **`staging` is auto-PR'd from `develop`** by `auto-release-pr-staging.yaml` whenever new commits land on `develop` (`Release: develop -> staging`). A human merges it to cut a release candidate.
-- **`main` is auto-PR'd from `staging`** by `auto-release-pr.yaml` whenever new commits land on `staging` (`Release: staging -> main`). A human merges it to release to PRD.
+- **AI agents may merge their own PRs into `develop` and the release PR `develop` → `staging`** without a human review or a further instruction, once every condition is met on the final head: the required reviews passed with zero findings, CI is fully green, the PR is mergeable, its commits are signed and no review comment is left unanswered. They re-check every condition right before the merge, merge exactly that head (never via auto-merge) and verify the PR is merged afterwards. If a condition is missing or not proven, they do not merge.
+- **No agent ever merges into `main`** (production), not even when asked: a person merges the release PR `staging` → `main`.
+- **`staging` is auto-PR'd from `develop`** by `auto-release-pr-staging.yaml` whenever new commits land on `develop` (`Release: develop -> staging`). Merging it cuts a release candidate.
+- **`main` is auto-PR'd from `staging`** by `auto-release-pr.yaml` whenever new commits land on `staging` (`Release: staging -> main`). A person merges it to release to PRD.
 - **`develop`, `staging` and `main` accept changes only through pull requests** — no direct pushes.
 - Never force-push, never amend published commits.
 

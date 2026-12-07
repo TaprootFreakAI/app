@@ -138,7 +138,7 @@ e2e/                    # Playwright specs + visual baselines
 | `staging` | Release candidate                         | nothing                                          |
 | `main`    | Production                                | PRD ([zkcoins.app](https://zkcoins.app))         |
 
-Release path: **`develop` → `staging` → `main`**. A release PR `develop` → `staging` and then a release PR `staging` → `main` are opened automatically; humans merge both. AI agents may merge their own PRs into `develop` once the required reviews passed and CI is fully green. Run `npm run lint` and `npm run build` before pushing. Details in [`CONTRIBUTING.md`](CONTRIBUTING.md#git-workflow).
+Release path: **`develop` → `staging` → `main`**. A release PR `develop` → `staging` and then a release PR `staging` → `main` are opened automatically. AI agents may merge their own PRs into `develop` and the release PR `develop` → `staging` once every condition is met on the final head (required reviews passed with zero findings, CI fully green, mergeable, signed commits, no unanswered review comment). No agent ever merges into `main`: a person merges the release PR `staging` → `main` (production). Run `npm run lint` and `npm run build` before pushing. Details in [`CONTRIBUTING.md`](CONTRIBUTING.md#git-workflow).
 
 ## Protocol
 
