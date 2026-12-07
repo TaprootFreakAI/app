@@ -132,13 +132,13 @@ e2e/                    # Playwright specs + visual baselines
 
 **All pull requests target `develop`.**
 
-| Branch    | Purpose                                   | Deploys to                                       |
-| --------- | ----------------------------------------- | ------------------------------------------------ |
-| `develop` | Integration branch — every PR merges here | DEV ([dev.zkcoins.app](https://dev.zkcoins.app)) |
-| `staging` | Release candidate                         | nothing                                          |
-| `main`    | Production                                | PRD ([zkcoins.app](https://zkcoins.app))         |
+| Branch    | Purpose                                   | Deploys to                                            |
+| --------- | ----------------------------------------- | ----------------------------------------------------- |
+| `develop` | Integration branch — every PR merges here | DEV only ([dev.zkcoins.app](https://dev.zkcoins.app)) |
+| `staging` | STG branch (release candidate)            | STG only — no STG deploy exists yet (open)            |
+| `main`    | Production                                | PRD ([zkcoins.app](https://zkcoins.app))              |
 
-Release path: **`develop` → `staging` → `main`**. A release PR `develop` → `staging` and then a release PR `staging` → `main` are opened automatically. AI agents may merge their own PRs into `develop` and the release PR `develop` → `staging` once every condition is met on the final head (required reviews passed with zero findings, CI fully green, mergeable, signed commits, no unanswered review comment). No agent ever merges into `main`: a person merges the release PR `staging` → `main` (production). Run `npm run lint` and `npm run build` before pushing. Details in [`CONTRIBUTING.md`](CONTRIBUTING.md#git-workflow).
+Release path: **feature branch → `develop` → `staging` → `main`**. Deployments are fully automatic: a merge rolls out to its environment with no manual step or approval in between. The release PRs `develop` → `staging` and `staging` → `main` are opened only by the release workflows; nobody opens one by hand, and neither does an agent. AI agents may merge their own PRs into `develop` and the release PR `develop` → `staging` once every condition is met on the final head (required reviews passed with zero findings, CI fully green, mergeable, signed commits, no unanswered review comment). No agent ever merges into `main`: a person merges the release PR `staging` → `main` (production). Run `npm run lint` and `npm run build` before pushing. Details in [`CONTRIBUTING.md`](CONTRIBUTING.md#git-workflow).
 
 ## Protocol
 
